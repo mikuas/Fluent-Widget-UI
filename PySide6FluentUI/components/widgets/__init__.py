@@ -7,10 +7,10 @@ from .button import (
     PillToolButton, RoundPushButton, RoundToolButton, FillPushButton, FillToolButton, OutlinePushButton,
     OutlineToolButton
 )
+from .model_combo_box import ModelComboBox, EditableModelComboBox
 from .card_widget import (
     CardWidget, ElevatedCardWidget, SimpleCardWidget, HeaderCardWidget, CardGroupWidget, GroupHeaderCardWidget
 )
-from .model_combo_box import ModelComboBox, EditableModelComboBox
 from .check_box import CheckBox
 from .combo_box import ComboBox, EditableComboBox
 from .command_bar import CommandBar, CommandButton, CommandBarView
@@ -43,12 +43,12 @@ from .switch_button import SwitchButton, IndicatorPosition
 from .table_view import TableView, TableWidget, TableItemDelegate
 from .tool_tip import ToolTip, ToolTipFilter, ToolTipPosition, setToolTipInfos, setToolTipInfo
 from .cycle_list_widget import CycleListWidget
-from .scroll_bar import ScrollBar, SmoothScrollBar, SmoothScrollDelegate
+from .scroll_bar import ScrollBar, SmoothScrollBar, SmoothScrollDelegate, ScrollBarHandleDisplayMode
 from .flyout import (
     FlyoutView, FlyoutViewBase, Flyout, FlyoutAnimationType, FlyoutAnimationManager,
     FlyoutPosition, FlyoutDialog, FlyoutDialogManager
 )
-from .tab_view import TabBar, TabItem, TabCloseButtonDisplayMode
+from .tab_view import TabBar, TabItem, TabCloseButtonDisplayMode, TabWidget
 from .page_widget import PagerWidgetBase, HorizontalPagerWidget, VerticalPagerWidget
 from .pips_pager import (
     PipsScrollButtonDisplayMode, ScrollButton, PipsDelegate, PipsPager, HorizontalPipsPager, VerticalPipsPager
@@ -58,13 +58,13 @@ from .scroll_widget import SingleScrollWidgetBase, VerticalScrollWidget, Horizon
 from .flip_view import FlipView, HorizontalFlipView, VerticalFlipView, FlipImageDelegate
 from .drag_widget import DragFileWidget, DragFolderWidget
 from .popup_drawer_widget import PopupDrawerWidget, PopupDrawerPosition
-from .info_bar import InfoBar, InfoBarPosition
+from .info_bar import InfoBar, InfoBarIcon, InfoBarPosition, InfoBarManager
 from .toast_info_bar import ToastInfoBar, ToastInfoBarPosition, ToastInfoBarColor, ToastInfoBarManager
 from .teaching_tip import TeachingTip, TeachingTipTailPosition, TeachingTipView, PopupTeachingTip
-from .stacked_widget import PopUpAniStackedWidget, OpacityAniStackedWidget
+from .stacked_widget import PopUpAniStackedWidget, OpacityAniStackedWidget, TransitionStackedWidget, EntranceTransitionStackedWidget, DrillInTransitionStackedWidget
 from .progress_bar import ProgressBar, IndeterminateProgressBar
 from .progress_ring import ProgressRing, IndeterminateProgressRing
-from .tree_view import TreeView, TreeWidget, TreeItemDelegate
+from .tree_view import TreeWidget, TreeView, TreeItemDelegate
 from .round_list_widget import RoundListWidget, RoundListWidgetItemDelegate, RoundListView
 from .multi_selection_combo_box import (
     MultiSelectionListItem, MultiSelectionItem, MultiSelectionListWidget, MultiSelectionItemCheckBox, MultiSelectionComboBox

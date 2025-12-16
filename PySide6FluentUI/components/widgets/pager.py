@@ -42,8 +42,8 @@ class PageButton(QWidget):
     def mouseReleaseEvent(self, event):
         if event.button() is Qt.LeftButton:
             self.clicked.emit(self.page)
-        self._isSelected = not self._isSelected
-        self.update()
+            self._isSelected = not self._isSelected
+            self.update()
         super().mouseReleaseEvent(event)
 
     def paintEvent(self, event):

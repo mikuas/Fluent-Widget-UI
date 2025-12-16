@@ -1,12 +1,11 @@
 # coding: utf-8
-from typing import List
+from typing import List, Union
 
-from PySide6.QtCore import Qt, QMargins, QModelIndex, Property, QRectF
+from PySide6.QtCore import Qt, QMargins, QModelIndex, QItemSelectionModel, Property, QRectF, QEvent
 from PySide6.QtGui import QHelpEvent, QPainter, QColor, QKeyEvent, QPalette, QBrush
-from PySide6.QtWidgets import (
-    QAbstractItemView, QStyledItemDelegate, QApplication,
-    QStyleOptionViewItem, QTableView, QTableWidget, QWidget, QTableWidgetItem,
-)
+from PySide6.QtWidgets import (QAbstractItemView, QStyledItemDelegate, QApplication, QStyleOptionViewItem,
+                               QTableView, QTableWidget, QWidget, QTableWidgetItem, QStyle,
+                               QStyleOptionButton)
 
 from .check_box import CheckBoxIcon
 from ...common.font import getFont
@@ -325,17 +324,6 @@ class TableWidget(TableBase, QTableWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-
-    def setCurrentCell(self, row: int, column: int, command=None):
-        self.setCurrentItem(self.item(row, column), command)
-
-    def setCurrentItem(self, item: QTableWidgetItem, command=None):
-        if not command:
-            super().setCurrentItem(item)
-        else:
-            super().setCurrentItem(item, command)
-
-        self.updateSelectedRows()
 
     def setCurrentCell(self, row: int, column: int, command=None):
         self.setCurrentItem(self.item(row, column), command)

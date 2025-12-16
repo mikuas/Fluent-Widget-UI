@@ -4,10 +4,9 @@ from typing import List
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QTimer, Qt, QPropertyAnimation, QModelIndex, QRect
 from PySide6.QtGui import QColor, QHelpEvent
-from PySide6.QtWidgets import (
-    QFrame, QGraphicsDropShadowEffect, QHBoxLayout, QLabel,
-    QWidget, QAbstractItemView, QStyleOptionViewItem, QTableView
-)
+from PySide6.QtWidgets import (QApplication, QFrame, QGraphicsDropShadowEffect,
+                               QHBoxLayout, QLabel, QWidget, QAbstractItemView, QStyleOptionViewItem,
+                               QTableView)
 
 from ...common import FluentStyleSheet
 from ...common.screen import getCurrentScreenGeometry
@@ -80,6 +79,7 @@ class ToolTip(QFrame):
         # set style
         self.setAttribute(Qt.WA_TransparentForMouseEvents)
         self.setAttribute(Qt.WA_TranslucentBackground)
+        self.setAttribute(Qt.WA_ShowWithoutActivating)
         self.setWindowFlags(Qt.Tool | Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint)
         self.__setQss()
 

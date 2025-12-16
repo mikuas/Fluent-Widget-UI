@@ -1,183 +1,624 @@
-from typing import Union
+# coding:utf-8
+import sys
 from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout
-from PySide6.QtCore import Qt, QPropertyAnimation, QEasingCurve, Property, QObject
-from PySide6.QtGui import QPainter, QColor, QPen
-import sys, math
 
 
-class Segment(QObject):
-    def __init__(self, ratio: float, color: Union[QColor, str], parent: QWidget = None):
+from qfluentwidgets import (
+    AvatarWidget,
+    ALERT,
+    Action,
+    AMTimePicker,
+    NavigationUserCard,
+    TableWidget,
+    TabWidget,
+    EntranceTransitionStackedWidget,
+    TitleLabel,
+    EditableModelComboBox,
+    SubtitleLabel,
+    applyThemeColor,
+    OpacityAniStackedWidget,
+    FlowLayout,
+    DrillInTransitionStackedWidget,
+    ScrollArea,
+    SingleDirectionScrollArea,
+    SmoothScrollArea,
+    PopUpAniStackedWidget,
+    NavigationAvatarWidget,
+    isDarkTheme,
+    BodyLabel,
+    TransparentToolButton,
+    CaptionLabel,
+    ScrollBar,
+    Signal,
+    MenuAnimationType,
+    FlyoutAnimationType,
+    FlyoutAnimationManager,
+    MenuAnimationManager,
+    NavigationTreeWidget,
+    SettingCard,
+    ColorDialog,
+    Dialog,
+    ImageLabel,
+    InfoBar,
+    TabBar,
+    CardWidget,
+    TransitionStackedWidget,
+    NavigationWidget,
+    ProgressBar,
+    NavigationTreeWidgetBase,
+    Path,
+    MessageBoxBase,
+    MaskDialogBase,
+    VBoxLayout,
+    MessageBox,
+    TabItem,
+    PickerBase,
+    CommandBar,
+    CommandBarView,
+    InfoBarPosition,
+    InfoBadgeManager,
+    InfoBadgePosition,
+    InfoBadge,
+    InfoBarIcon,
+    drawIcon,
+    StrongBodyLabel,
+    FluentIconBase,
+    drawSvgIcon,
+    NavigationSeparator,
+    PixmapLabel,
+    DisplayLabel,
+    DotInfoBadge,
+    ExpandLayout,
+    TableView,
+    PrimaryPushButton,
+    NavigationPushButton,
+    NavigationToolButton,
+    RadioButton,
+    NavigationItemHeader,
+    NavigationItemPosition,
+    CardGroupWidget,
+    SplitWidgetBase,
+    HeaderCardWidget,
+    SimpleCardWidget,
+    NavigationBar,
+    NavigationBarPushButton,
+    InfoBarManager,
+    PrimarySplitPushButton,
+    PrimaryDropDownPushButton,
+    TransparentTogglePushButton,
+    NavigationPanel,
+    PickerPanel,
+    DatePicker,
+    ZhDatePicker,
+    DateEdit,
+    DateTimeEdit,
+    FluentTitleBar,
+    DatePickerBase,
+    PushSettingCard,
+    GroupHeaderCardWidget,
+    IconInfoBadge,
+    FluentLabelBase,
+    SplitTitleBar,
+    BreadcrumbBar,
+    SmoothScrollBar,
+    SmoothScrollDelegate,
+    isDarkThemeMode,
+    CommandButton,
+    FlyoutViewBase,
+    HyperlinkLabel,
+    LargeTitleLabel,
+    HyperlinkCard,
+    ElevatedCardWidget,
+    CalendarPicker,
+    RangeSettingCard,
+    ColorSettingCard,
+    SettingCardGroup,
+    StyleSheetBase,
+    CompactDateEdit,
+    CompactSpinBox,
+    CompactTimeEdit,
+    MessageDialog,
+    NavigationInterface,
+    BreadcrumbItem,
+    ColorValidator,
+    PrimaryPushSettingCard,
+    IndeterminateProgressBar,
+    MSFluentTitleBar,
+    ColorSerializer,
+    CustomColorSettingCard,
+    ExpandGroupSettingCard,
+    ComboBoxSettingCard,
+    SimpleExpandGroupSettingCard,
+    ExpandSettingCard,
+    OptionsSettingCard,
+    SwitchSettingCard,
+    FolderListSettingCard,
+    EditableComboBox,
+    FolderValidator,
+    PrimarySplitToolButton,
+    PrimaryToolButton,
+    StateToolTip,
+    TabCloseButtonDisplayMode,
+    PrimaryDropDownToolButton,
+    ScrollBarHandleDisplayMode,
+    TransparentDropDownPushButton,
+    TransparentDropDownToolButton,
+    TransparentToggleToolButton,
+    FolderListDialog,
+    ListItemDelegate,
+    MenuItemDelegate,
+    TreeItemDelegate,
+    RangeConfigItem,
+    TableItemDelegate,
+    RangeValidator,
+    IndicatorMenuItemDelegate,
+    CheckableMenu,
+    ShortcutMenuItemDelegate,
+    SystemTrayMenu,
+    ConfigValidator,
+    BoolValidator,
+    OptionsValidator,
+    SearchLineEdit,
+    PlainTextEdit,
+    TextWrap,
+    PasswordLineEdit,
+    PipsScrollButtonDisplayMode,
+    PipsPager,
+    FluentFontIconBase,
+    fontFamilies,
+    FluentTranslator,
+    CompactDateTimeEdit,
+    TeachingTipView,
+    TeachingTip,
+    FolderListValidator,
+    MenuIndicatorType,
+    CheckableSystemTrayMenu,
+    HorizontalSeparator,
+    PopupTeachingTip,
+    TeachingTipTailPosition,
+    FastCalendarPicker,
+    VerticalFlipView,
+    FlipImageDelegate,
+    setFontFamilies,
+    IndicatorPosition,
+    HorizontalFlipView,
+    HorizontalPipsPager,
+    VerticalPipsPager,
+    TransparentPushButton,
+    NavigationDisplayMode,
+    VerticalSeparator,
+    CompactDoubleSpinBox,
+    FluentBackgroundTheme,
+    PickerColumnFormatter,
+    ConfigSerializer,
+    EnumSerializer,
+    __author__,
+    IndeterminateProgressRing,
+    HollowHandleStyle,
+    multimedia,
+    ClickableSlider,
+    SplashScreen,
+    exceptionHandler,
+    ModelComboBox,
+    SpinBox,
+    SwitchButton,
+    PushButton,
+    ComboBox,
+    ColorPickerButton,
+    TogglePushButton,
+    ToolButton,
+    LineEditButton,
+    ToggleButton,
+    CheckBox,
+    HyperlinkButton,
+    TextBrowser,
+    PillToolButton,
+    PillPushButton,
+    SplitPushButton,
+    SplitToolButton,
+    ToggleToolButton,
+    DoubleSpinBox,
+    DropDownPushButton,
+    DropDownToolButton,
+    QObject,
+    ConfigItem,
+    CycleListWidget,
+    ColorConfigItem,
+    CustomStyleSheet,
+    common,
+    QColor,
+    themeColor,
+    QConfig,
+    ThemeColor,
+    setCustomStyleSheet,
+    setThemeColor,
+    getIconColor,
+    OptionsConfigItem,
+    IconWidget,
+    FluentSystemColor,
+    FluentThemeColor,
+    components,
+    StyleSheetCompose,
+    FluentIcon,
+    Icon,
+    TimePicker,
+    SmoothScroll,
+    qconfig,
+    deepcopy,
+    resource,
+    _rc,
+    DWMMenu,
+    window,
+    FluentWindow,
+    LineEdit,
+    RoundMenu,
+    LineEditMenu,
+    TextEdit,
+    TimeEdit,
+    Slider,
+    ListWidget,
+    TreeWidget,
+    SmoothMode,
+    SegmentedToggleToolWidget,
+    SegmentedToggleToolItem,
+    SegmentedToolWidget,
+    SegmentedWidget,
+    SegmentedToolItem,
+    SegmentedItem,
+    MSFluentWindow,
+    SplitFluentWindow,
+    renderQss,
+    Enum,
+    toggleTheme,
+    setFont,
+    getFont,
+    setStyleSheet,
+    theme,
+    Theme,
+    setTheme,
+    FlyoutView,
+    ListView,
+    FlipView,
+    TreeView,
+    FluentStyleSheet,
+    PivotItem,
+    InfoLevel,
+    getStyleSheet,
+    fontStyleSheet,
+    writeSvg,
+    ProgressRing,
+    ToolTipFilter,
+    StyleSheetFile,
+    SystemThemeListener,
+    qrouter,
+    Router,
+    __version__,
+    Flyout,
+    ToolTipPosition,
+    ToolTip,
+    List,
+    Pivot,
+)
+from PySide6FluentUI import (
+    AvatarWidget,
+    ALERT,
+    Action,
+    AMTimePicker,
+    NavigationUserCard,
+    TableWidget,
+    TabWidget,
+    EntranceTransitionStackedWidget,
+    TitleLabel,
+    EditableModelComboBox,
+    SubtitleLabel,
+    applyThemeColor,
+    OpacityAniStackedWidget,
+    FlowLayout,
+    DrillInTransitionStackedWidget,
+    ScrollArea,
+    SingleDirectionScrollArea,
+    SmoothScrollArea,
+    PopUpAniStackedWidget,
+    NavigationAvatarWidget,
+    isDarkTheme,
+    BodyLabel,
+    TransparentToolButton,
+    CaptionLabel,
+    ScrollBar,
+    Signal,
+    MenuAnimationType,
+    FlyoutAnimationType,
+    FlyoutAnimationManager,
+    MenuAnimationManager,
+    NavigationTreeWidget,
+    SettingCard,
+    ColorDialog,
+    Dialog,
+    ImageLabel,
+    InfoBar,
+    TabBar,
+    CardWidget,
+    TransitionStackedWidget,
+    NavigationWidget,
+    ProgressBar,
+    NavigationTreeWidgetBase,
+    Path,
+    MessageBoxBase,
+    MaskDialogBase,
+    VBoxLayout,
+    MessageBox,
+    TabItem,
+    PickerBase,
+    CommandBar,
+    CommandBarView,
+    InfoBarPosition,
+    InfoBadgeManager,
+    InfoBadgePosition,
+    InfoBadge,
+    InfoBarIcon,
+    drawIcon,
+    StrongBodyLabel,
+    FluentIconBase,
+    drawSvgIcon,
+    NavigationSeparator,
+    PixmapLabel,
+    DisplayLabel,
+    DotInfoBadge,
+    ExpandLayout,
+    TableView,
+    PrimaryPushButton,
+    NavigationPushButton,
+    NavigationToolButton,
+    RadioButton,
+    NavigationItemHeader,
+    NavigationItemPosition,
+    CardGroupWidget,
+    SplitWidgetBase,
+    HeaderCardWidget,
+    SimpleCardWidget,
+    NavigationBar,
+    NavigationBarPushButton,
+    InfoBarManager,
+    PrimarySplitPushButton,
+    PrimaryDropDownPushButton,
+    TransparentTogglePushButton,
+    NavigationPanel,
+    PickerPanel,
+    DatePicker,
+    ZhDatePicker,
+    DateEdit,
+    DateTimeEdit,
+    FluentTitleBar,
+    DatePickerBase,
+    PushSettingCard,
+    GroupHeaderCardWidget,
+    IconInfoBadge,
+    FluentLabelBase,
+    SplitTitleBar,
+    BreadcrumbBar,
+    SmoothScrollBar,
+    SmoothScrollDelegate,
+    isDarkThemeMode,
+    CommandButton,
+    FlyoutViewBase,
+    HyperlinkLabel,
+    LargeTitleLabel,
+    HyperlinkCard,
+    ElevatedCardWidget,
+    CalendarPicker,
+    RangeSettingCard,
+    ColorSettingCard,
+    SettingCardGroup,
+    StyleSheetBase,
+    CompactDateEdit,
+    CompactSpinBox,
+    CompactTimeEdit,
+    MessageDialog,
+    NavigationInterface,
+    BreadcrumbItem,
+    ColorValidator,
+    PrimaryPushSettingCard,
+    IndeterminateProgressBar,
+    MSFluentTitleBar,
+    ColorSerializer,
+    CustomColorSettingCard,
+    ExpandGroupSettingCard,
+    ComboBoxSettingCard,
+    SimpleExpandGroupSettingCard,
+    ExpandSettingCard,
+    OptionsSettingCard,
+    SwitchSettingCard,
+    FolderListSettingCard,
+    EditableComboBox,
+    FolderValidator,
+    PrimarySplitToolButton,
+    PrimaryToolButton,
+    StateToolTip,
+    TabCloseButtonDisplayMode,
+    PrimaryDropDownToolButton,
+    ScrollBarHandleDisplayMode,
+    TransparentDropDownPushButton,
+    TransparentDropDownToolButton,
+    TransparentToggleToolButton,
+    FolderListDialog,
+    ListItemDelegate,
+    MenuItemDelegate,
+    TreeItemDelegate,
+    RangeConfigItem,
+    TableItemDelegate,
+    RangeValidator,
+    IndicatorMenuItemDelegate,
+    CheckableMenu,
+    ShortcutMenuItemDelegate,
+    SystemTrayMenu,
+    ConfigValidator,
+    BoolValidator,
+    OptionsValidator,
+    SearchLineEdit,
+    PlainTextEdit,
+    TextWrap,
+    PasswordLineEdit,
+    PipsScrollButtonDisplayMode,
+    PipsPager,
+    FluentFontIconBase,
+    fontFamilies,
+    FluentTranslator,
+    CompactDateTimeEdit,
+    TeachingTipView,
+    TeachingTip,
+    FolderListValidator,
+    MenuIndicatorType,
+    CheckableSystemTrayMenu,
+    HorizontalSeparator,
+    PopupTeachingTip,
+    TeachingTipTailPosition,
+    FastCalendarPicker,
+    VerticalFlipView,
+    FlipImageDelegate,
+    setFontFamilies,
+    IndicatorPosition,
+    HorizontalFlipView,
+    HorizontalPipsPager,
+    VerticalPipsPager,
+    TransparentPushButton,
+    NavigationDisplayMode,
+    VerticalSeparator,
+    CompactDoubleSpinBox,
+    FluentBackgroundTheme,
+    PickerColumnFormatter,
+    ConfigSerializer,
+    EnumSerializer,
+    IndeterminateProgressRing,
+    HollowHandleStyle,
+    multimedia,
+    ClickableSlider,
+    SplashScreen,
+    exceptionHandler,
+    ModelComboBox,
+    SpinBox,
+    SwitchButton,
+    PushButton,
+    ComboBox,
+    ColorPickerButton,
+    TogglePushButton,
+    ToolButton,
+    LineEditButton,
+    ToggleButton,
+    CheckBox,
+    HyperlinkButton,
+    TextBrowser,
+    PillToolButton,
+    PillPushButton,
+    SplitPushButton,
+    SplitToolButton,
+    ToggleToolButton,
+    DoubleSpinBox,
+    DropDownPushButton,
+    DropDownToolButton,
+    QObject,
+    ConfigItem,
+    CycleListWidget,
+    ColorConfigItem,
+    CustomStyleSheet,
+    common,
+    QColor,
+    themeColor,
+    QConfig,
+    ThemeColor,
+    setCustomStyleSheet,
+    setThemeColor,
+    getIconColor,
+    OptionsConfigItem,
+    IconWidget,
+    FluentSystemColor,
+    FluentThemeColor,
+    components,
+    StyleSheetCompose,
+    FluentIcon,
+    Icon,
+    TimePicker,
+    SmoothScroll,
+    qconfig,
+    deepcopy,
+    resource,
+    _rc,
+    DWMMenu,
+    window,
+    FluentWindow,
+    LineEdit,
+    RoundMenu,
+    LineEditMenu,
+    TextEdit,
+    TimeEdit,
+    Slider,
+    ListWidget,
+    TreeWidget,
+    SmoothMode,
+    SegmentedToggleToolWidget,
+    SegmentedToggleToolItem,
+    SegmentedToolWidget,
+    SegmentedWidget,
+    SegmentedToolItem,
+    SegmentedItem,
+    MSFluentWindow,
+    SplitFluentWindow,
+    renderQss,
+    Enum,
+    toggleTheme,
+    setFont,
+    getFont,
+    setStyleSheet,
+    theme,
+    Theme,
+    setTheme,
+    FlyoutView,
+    ListView,
+    FlipView,
+    TreeView,
+    FluentStyleSheet,
+    PivotItem,
+    InfoLevel,
+    getStyleSheet,
+    fontStyleSheet,
+    writeSvg,
+    ProgressRing,
+    ToolTipFilter,
+    StyleSheetFile,
+    SystemThemeListener,
+    qrouter,
+    Router,
+    Flyout,
+    ToolTipPosition,
+    ToolTip,
+    List,
+    Pivot,
+)
+
+
+class Window(QWidget):
+    def __init__(self, parent: QWidget = None):
         super().__init__(parent)
-        self._currentValue = 0.0
-        self._hoverScale = 0.0  # 用于放大动画
-        self._ratio = ratio
-        self._color = QColor(color) if isinstance(color, str) else color
+        self.box = QVBoxLayout(self)
 
-        # 动画：进度变化
-        self.currentValueAni = QPropertyAnimation(self, b"currentValue")
-        self.currentValueAni.setDuration(800)
-        self.currentValueAni.setEasingCurve(QEasingCurve.OutCubic)
+        tw = TabWidget(self)
+        tw.addPage(TitleLabel("Page1"), "Page 1", routeKey="p1")
+        tw.addPage(TitleLabel("Page2"), "Page 2", routeKey="p2")
+        tw.addPage(TitleLabel("Page3"), "Page 3", routeKey="p3")
+        tw.addPage(TitleLabel("Page4"), "Page 4", routeKey="p4")
 
-        # 动画：放大效果
-        self.hoverAni = QPropertyAnimation(self, b"hoverScale")
-        self.hoverAni.setDuration(200)
-        self.hoverAni.setEasingCurve(QEasingCurve.OutCubic)
-
-    # --- 进度属性 ---
-    def getCurrent(self):
-        return self._currentValue
-
-    def setCurrent(self, v):
-        self._currentValue = v
-        if self.parent():
-            self.parent().update()
-
-    currentValue = Property(float, getCurrent, setCurrent)
-
-    # --- 悬停放大属性 ---
-    def getHoverScale(self):
-        return self._hoverScale
-
-    def setHoverScale(self, v):
-        self._hoverScale = v
-        if self.parent():
-            self.parent().update()
-
-    hoverScale = Property(float, getHoverScale, setHoverScale)
-
-    def ratio(self): return self._ratio
-    def color(self): return self._color
+        n = NavigationUserCard(self)
+        self.box.addWidget(tw)
+        self.box.addWidget(n)
 
 
-class MultiSegmentProgressRing(QWidget):
-    def __init__(self, parent=None):
-        super().__init__(parent)
-        self.segments = []
-        self.hoverIndex = -1
-        self.setMouseTracking(True)
-
-    def addSegment(self, ratio: float, color: Union[QColor, str]):
-        seg = Segment(ratio, color, self)
-        self.segments.append(seg)
-        seg.currentValueAni.setStartValue(0)
-        seg.currentValueAni.setEndValue(seg.ratio())
-        seg.currentValueAni.start()
-        self.update()
-
-    def paintEvent(self, event):
-        if not self.segments:
-            return
-
-        size = min(self.width(), self.height())
-        baseRadius = size / 2 - 12
-        center = self.rect().center()
-        startAngle = -90
-        totalGap = len(self.segments)
-        totalCurrent = sum(seg.currentValue for seg in self.segments)
-        if totalCurrent == 0:
-            return
-
-        painter = QPainter(self)
-        painter.setRenderHint(QPainter.Antialiasing)
-
-        for i, seg in enumerate(self.segments):
-            spanAngle = (seg.currentValue / totalCurrent) * (360 - totalGap)
-            radius = baseRadius + 6 * seg.hoverScale
-            penWidth = 12 + 4 * seg.hoverScale
-
-            pen = QPen(seg.color(), penWidth)
-            pen.setCapStyle(Qt.RoundCap)
-            painter.setPen(pen)
-            painter.drawArc(
-                center.x() - radius,
-                center.y() - radius,
-                radius * 2,
-                radius * 2,
-                int(startAngle * 16),
-                int(spanAngle * 16)
-            )
-            startAngle += spanAngle
-
-    def mouseMoveEvent(self, event):
-        """检测悬停的弧段并触发动画"""
-        pos = event.position()
-        center = self.rect().center()
-        dx, dy = pos.x() - center.x(), pos.y() - center.y()
-        distance = math.hypot(dx, dy)
-
-        size = min(self.width(), self.height())
-        baseRadius = size / 2 - 12
-        inner = baseRadius - 12
-        outer = baseRadius + 12
-
-        if not (inner <= distance <= outer):
-            self._clearHover()
-            return
-
-        angle = math.degrees(math.atan2(-dy, dx))
-        angle = (angle + 360 + 90) % 360
-
-        totalCurrent = sum(seg.currentValue for seg in self.segments)
-        totalGap = 5 * len(self.segments)
-        startAngle = 0
-        newHover = -1
-
-        for i, seg in enumerate(self.segments):
-            spanAngle = (seg.currentValue / totalCurrent) * (360 - totalGap)
-            if startAngle <= angle <= startAngle + spanAngle:
-                newHover = i
-                break
-            startAngle += spanAngle + 5
-
-        if newHover != self.hoverIndex:
-            self._applyHover(newHover)
-
-    def leaveEvent(self, event):
-        self._clearHover()
-
-    # --- 动画控制 ---
-    def _applyHover(self, index: int):
-        if self.hoverIndex == index:
-            return
-        if 0 <= self.hoverIndex < len(self.segments):
-            seg = self.segments[self.hoverIndex]
-            seg.hoverAni.stop()
-            seg.hoverAni.setStartValue(seg.hoverScale)
-            seg.hoverAni.setEndValue(0.0)
-            seg.hoverAni.start()
-        self.hoverIndex = index
-        if 0 <= index < len(self.segments):
-            seg = self.segments[index]
-            seg.hoverAni.stop()
-            seg.hoverAni.setStartValue(seg.hoverScale)
-            seg.hoverAni.setEndValue(1.0)
-            seg.hoverAni.start()
-
-    def _clearHover(self):
-        if 0 <= self.hoverIndex < len(self.segments):
-            seg = self.segments[self.hoverIndex]
-            seg.hoverAni.stop()
-            seg.hoverAni.setStartValue(seg.hoverScale)
-            seg.hoverAni.setEndValue(0.0)
-            seg.hoverAni.start()
-        self.hoverIndex = -1
-
-
-class DemoWindow(QWidget):
-    def __init__(self):
-        super().__init__()
-        self.resize(800, 520)
-        layout = QVBoxLayout(self)
-        self.progress = MultiSegmentProgressRing(self)
-        layout.addWidget(self.progress)
-
-        self.progress.addSegment(10, "red")
-        self.progress.addSegment(10, "blue")
-        self.progress.addSegment(80, "green")
-
-
-if __name__ == "__main__":
+def main():
     app = QApplication(sys.argv)
-    w = DemoWindow()
-    w.show()
+    window = Window()
+    window.resize(800, 520)
+    window.show()
     sys.exit(app.exec())
+
+    ...
+
+if __name__ == '__main__':
+    main()

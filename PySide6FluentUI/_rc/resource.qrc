@@ -445,7 +445,6 @@
         <file>qss/light/dialog.qss</file>
         <file>qss/light/expand_setting_card.qss</file>
         <file>qss/light/menu.qss</file>
-        <file>qss/light/menu_bar.qss</file>
         <file>qss/light/message_dialog.qss</file>
         <file>qss/light/setting_card.qss</file>
         <file>qss/light/setting_card_group.qss</file>

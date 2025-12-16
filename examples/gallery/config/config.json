@@ -1,7 +1,7 @@
 {
     "MainWindow": {
         "AcrylicEnabled": false,
-        "MicaEnabled": false
+        "MicaEnabled": true
     },
     "QFluentWidgets": {
         "FontFamilies": [
@@ -10,6 +10,6 @@
             "PingFang SC"
         ],
         "ThemeColor": "#ff1d9ef4",
-        "ThemeMode": "Auto"
+        "ThemeMode": "Light"
     }
 }

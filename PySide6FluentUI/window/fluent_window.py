@@ -116,6 +116,12 @@ class FluentWindowBase(BackgroundAnimationWidget, FramelessWindow):
         painter.setBrush(self.backgroundColor)
         painter.drawRect(self.rect())
 
+    def showEvent(self, e):
+        super().showEvent(e)
+        # reapply mica effect after window is fully initialized
+        if self.isMicaEffectEnabled():
+            self.windowEffect.setMicaEffect(self.winId(), isDarkTheme())
+
     def setMicaEffectEnabled(self, isEnabled: bool):
         """ set whether the mica effect is enabled, only available on Win11 """
         if sys.platform != 'win32' or sys.getwindowsversion().build < 22000:
@@ -193,16 +199,21 @@ class FluentWindow(FluentWindowBase):
         position: NavigationItemPosition
             the position of navigation item
 
-        parent: QWidget
-            the parent of navigation item
+        parent: QWidget | str
+            * QWidget: the parent of navigation item
+            * str: the parent route key of navigation item
 
         isTransparent: bool
             whether to use transparent background
         """
         if not interface.objectName():
             raise ValueError("The object name of `interface` can't be empty string.")
-        if parent and not parent.objectName():
-            raise ValueError("The object name of `parent` can't be empty string.")
+
+        parentRouteKey = parent
+        if parent and isinstance(parent, QWidget):
+            parentRouteKey = parent.objectName()
+            if not parentRouteKey:
+                raise ValueError("The object name of `parent` can't be empty string.")
 
         interface.setProperty("isStackedTransparent", isTransparent)
         self.stackedWidget.addWidget(interface)
@@ -216,7 +227,7 @@ class FluentWindow(FluentWindowBase):
             onClick=lambda: self.switchTo(interface),
             position=position,
             tooltip=text,
-            parentRouteKey=parent.objectName() if parent else None
+            parentRouteKey=parentRouteKey
         )
 
         # initialize selected item
